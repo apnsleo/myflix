@@ -1,0 +1,156 @@
+/* --- Cores e Fontes Base --- */
+:root {
+  --background-dark: #1a1a1a;
+  --text-light: #e0e0e0;
+  --text-white: #ffffff;
+  --card-bg: #282828;
+  --accent-color: #e50914; /* Vermelho Netflix */
+  --shadow-dark: rgba(0, 0, 0, 0.7);
+}
+
+body {
+  background-color: var(--background-dark);
+  color: var(--text-light);
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Fonte mais moderna */
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Importa uma fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+
+/* --- Hero Banner (Topo do Site) --- */
+.hero-banner {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542204165-fba97384a22c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover; /* Imagem de fundo */
+  height: 300px; /* Altura do banner */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 15px var(--shadow-dark);
+  margin-bottom: 40px;
+}
+
+.banner-content {
+  padding: 20px;
+  color: var(--text-white);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.banner-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.banner-content p {
+  font-size: 1.3rem;
+  font-weight: 300;
+}
+
+
+/* --- Container Principal --- */
+.container {
+  max-width: 1400px; /* Mais largo para mais espaço */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Seções de Categoria (Filmes, Séries) --- */
+.category-section {
+  margin-bottom: 50px;
+}
+
+.category-section h2 {
+  font-size: 2rem;
+  color: var(--text-white);
+  border-left: 5px solid var(--accent-color);
+  padding-left: 15px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+
+/* --- A Galeria de Vídeos (Grid) --- */
+.gallery {
+  display: grid;
+  /* Colunas responsivas, adaptando-se a diferentes telas */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px; /* Espaço maior entre os cards */
+}
+
+/* --- Card de Vídeo Individual --- */
+.video-card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px var(--shadow-dark);
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease, background-color 0.3s ease;
+  position: relative;
+}
+
+.video-card:hover {
+  transform: translateY(-8px) scale(1.03); /* Levanta e aumenta levemente */
+  box-shadow: 0 12px 25px var(--shadow-dark);
+  background-color: #333;
+}
+
+.video-card img {
+  width: 100%;
+  height: 160px; /* Altura fixa para a capa */
+  object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.video-card:hover img {
+  opacity: 0.8; /* Suave escurecimento da imagem no hover */
+}
+
+.video-card-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.video-card-info h3 {
+  font-size: 1.15rem;
+  color: var(--text-white);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* --- Responsividade Básica --- */
+@media (max-width: 768px) {
+  .hero-banner {
+    height: 200px;
+  }
+  .banner-content h1 {
+    font-size: 2.5rem;
+  }
+  .banner-content p {
+    font-size: 1rem;
+  }
+  .category-section h2 {
+    font-size: 1.8rem;
+  }
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* Colunas menores em telas pequenas */
+  }
+  .video-card img {
+    height: 120px;
+  }
+  .video-card-info h3 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery {
+    grid-template-columns: 1fr; /* Uma única coluna em telas muito pequenas */
+  }
+}
